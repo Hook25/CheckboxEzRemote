@@ -42,6 +42,7 @@ def main():
         controller_argv = argv
     env = os.environ
     env["ALLOW_CHECKBOX_AGENT_NONROOT"] = "1"
+    env["PYTHONUNBUFFERED"] = "1"
     signal.signal(signal.SIGINT, handle_sigint)
     try:
         ps.append(
