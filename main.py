@@ -33,18 +33,27 @@ def killall():
 
 def main():
     argv = sys.argv[1:]
+    try:
+        dash_i = argv.index("--")
+        agent_argv = argv[:dash_i]
+        controller_argv = argv[dash_i + 1 :]
+    except ValueError:
+        agent_argv = []
+        controller_argv = argv
     env = os.environ
     env["ALLOW_CHECKBOX_AGENT_NONROOT"] = "1"
     signal.signal(signal.SIGINT, handle_sigint)
     try:
         ps.append(
             Popen(
-                ["checkbox-cli", "run-agent"], env=env, start_new_session=True
+                ["checkbox-cli", "run-agent", *agent_argv],
+                env=env,
+                start_new_session=True,
             )
         )
         ps.append(
             Popen(
-                ["checkbox-cli", "control", "127.0.0.1", *argv],
+                ["checkbox-cli", "control", "127.0.0.1", *controller_argv],
                 env=env,
                 start_new_session=True,
             )
