@@ -38,7 +38,7 @@ def main():
         agent_argv = argv[:dash_i]
         controller_argv = argv[dash_i + 1 :]
     except ValueError:
-        agent_argv = []
+        agent_argv = ["--log-level", "WARNING"]
         controller_argv = argv
     env = os.environ
     env["ALLOW_CHECKBOX_AGENT_NONROOT"] = "1"
